@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Website Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🛡️</div>
+            <h1>Fake Website Detector</h1>
+            <p>Advanced Multi-Factor Analysis for Phishing & Fraud Detection</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="urlInput" 
+                    class="url-input" 
+                    placeholder="Enter URL to analyze (e.g., https://example.com)"
+                    autocomplete="off"
+                >
+                <button id="analyzeBtn" class="analyze-btn">Analyze URL</button>
+            </div>
+            <div class="progress-bar" id="progressBar" style="display: none;">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+
+        <div id="resultsSection" class="results-section">
+            <div class="verdict-card">
+                <div class="verdict-text" id="verdictText"></div>
+                <div class="risk-score" id="riskScore"></div>
+                <div class="risk-badge" id="riskBadge"></div>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌐</div>
+                        <span>Domain Analysis</span>
+                    </div>
+                    <div id="domainAnalysis"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔒</div>
+                        <span>SSL Certificate</span>
+                    </div>
+                    <div id="sslAnalysis"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <span>WHOIS Data</span>
+                    </div>
+                    <div id="whoisAnalysis"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon">⭐</div>
+                        <span>Reputation Check</span>
+                    </div>
+                    <div id="reputationAnalysis"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon">📄</div>
+                        <span>Content Inspection</span>
+                    </div>
+                    <div id="contentAnalysis"></div>
+                </div>
+            </div>
+
+            <div class="recommendations" id="recommendations"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
